@@ -1,0 +1,1474 @@
+/*=========================================================
+      COACH.CSS VERSION 3.0
+      PART 1
+      AI Railway Coach Failure Simulator
+==========================================================*/
+
+/*========================
+        GOOGLE FONT
+========================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/*========================
+        RESET
+========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    color:#222;
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at top right,#4a8dff 0%,transparent 30%),
+    radial-gradient(circle at bottom left,#183d82 0%,transparent 35%),
+    linear-gradient(135deg,#06162d,#0b2f63,#2257a8);
+
+    background-size:cover;
+
+    animation:bgMove 18s infinite alternate;
+
+}
+
+/*========================
+    ANIMATED BACKGROUND
+========================*/
+
+@keyframes bgMove{
+
+0%{
+
+background-position:left top;
+
+}
+
+100%{
+
+background-position:right bottom;
+
+}
+
+}
+
+/*========================
+        SCROLLBAR
+========================*/
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#081d43;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#4f93ff;
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:#7eb2ff;
+
+}
+
+/*========================
+        HEADER
+========================*/
+
+.header{
+
+width:100%;
+
+padding:32px;
+
+text-align:center;
+
+background:linear-gradient(90deg,#143d82,#2d66c7,#4b8cf5);
+
+color:#fff;
+
+box-shadow:0 15px 35px rgba(0,0,0,.30);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.header::before{
+
+content:"";
+
+position:absolute;
+
+width:250px;
+
+height:250px;
+
+background:rgba(255,255,255,.08);
+
+border-radius:50%;
+
+top:-120px;
+
+right:-60px;
+
+}
+
+.header::after{
+
+content:"";
+
+position:absolute;
+
+width:180px;
+
+height:180px;
+
+background:rgba(255,255,255,.05);
+
+border-radius:50%;
+
+left:-80px;
+
+bottom:-80px;
+
+}
+
+.header h1{
+
+font-size:46px;
+
+font-weight:700;
+
+letter-spacing:.5px;
+
+position:relative;
+
+z-index:2;
+
+}
+
+.header p{
+
+margin-top:8px;
+
+font-size:17px;
+
+opacity:.95;
+
+position:relative;
+
+z-index:2;
+
+}
+
+/*========================
+        TOP BUTTONS
+========================*/
+
+.top-buttons{
+
+width:94%;
+
+margin:30px auto;
+
+display:flex;
+
+gap:18px;
+
+align-items:center;
+
+}
+
+.top-buttons a{
+
+text-decoration:none;
+
+}
+
+/*========================
+        BUTTONS
+========================*/
+
+.add-btn,
+.back-btn{
+
+border:none;
+
+cursor:pointer;
+
+padding:14px 28px;
+
+font-size:15px;
+
+font-weight:600;
+
+border-radius:14px;
+
+color:#fff;
+
+transition:.35s;
+
+box-shadow:0 12px 25px rgba(0,0,0,.18);
+
+}
+
+.add-btn{
+
+background:linear-gradient(135deg,#00b94f,#00de68);
+
+}
+
+.back-btn{
+
+background:linear-gradient(135deg,#2d67c8,#6ba5ff);
+
+}
+
+.add-btn:hover,
+.back-btn:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 20px 35px rgba(0,0,0,.28);
+
+}
+
+/*========================
+      DASHBOARD CARDS
+========================*/
+
+.stats{
+
+width:94%;
+
+margin:10px auto 35px;
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:25px;
+
+}
+
+/*========================
+         CARD
+========================*/
+
+.card{
+
+background:rgba(255, 255, 255, 0.96);
+
+border-radius:22px;
+
+padding:30px;
+
+text-align:center;
+
+position:relative;
+
+overflow:hidden;
+
+transition:.4s;
+
+box-shadow:0 18px 40px rgba(0,0,0,.18);
+
+animation:floatCard 5s ease-in-out infinite;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 25px 50px rgba(0,0,0,.30);
+
+}
+
+.card::before{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:7px;
+
+}
+
+/*========================
+       CARD COLORS
+========================*/
+
+.blue::before{
+
+background:#2196f3;
+
+}
+
+.green::before{
+
+background:#00c853;
+
+}
+
+.yellow::before{
+
+background:#ffc107;
+
+}
+
+.red::before{
+
+background:#f44336;
+
+}
+
+.orange::before{
+
+background:#ff6f00;
+
+}
+
+.card h2{
+
+font-size:54px;
+
+font-weight:700;
+
+color:#111;
+
+margin-bottom:8px;
+
+}
+
+.card p{
+
+font-size:17px;
+
+font-weight:500;
+
+color:#666;
+
+}
+/*=========================================================
+      PREMIUM CARD ANIMATION
+==========================================================*/
+
+.card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transform-style:preserve-3d;
+
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease,
+        filter .45s ease;
+
+    animation:floatCard 4s ease-in-out infinite;
+
+}
+
+/* Different timing */
+
+.card:nth-child(2){
+    animation-delay:.4s;
+}
+
+.card:nth-child(3){
+    animation-delay:.8s;
+}
+
+.card:nth-child(4){
+    animation-delay:1.2s;
+}
+
+.card:nth-child(5){
+    animation-delay:1.6s;
+}
+
+/* Floating */
+
+@keyframes floatCard{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+25%{
+
+transform:translateY(-8px);
+
+}
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+75%{
+
+transform:translateY(-8px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+/*=========================================================
+        SHINE EFFECT
+==========================================================*/
+
+.card::after{
+
+content:"";
+
+position:absolute;
+
+top:-120%;
+
+left:-50%;
+
+width:40%;
+
+height:320%;
+
+background:linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.45),
+transparent
+);
+
+transform:rotate(25deg);
+
+transition:1s;
+
+pointer-events:none;
+
+}
+
+.card:hover::after{
+
+left:140%;
+
+}
+
+/*=========================================================
+        HOVER EFFECT
+==========================================================*/
+
+.card:hover{
+
+transform:
+
+translateY(-22px)
+
+scale(1.05)
+
+rotateX(8deg)
+
+rotateY(-5deg);
+
+box-shadow:
+
+0 35px 70px rgba(0,0,0,.35),
+
+0 0 25px rgba(0,140,255,.35),
+
+0 0 50px rgba(0,140,255,.18);
+
+filter:brightness(1.05);
+
+animation-play-state:paused;
+
+}
+
+/*=========================================================
+        ACTIVE CLICK
+==========================================================*/
+
+.card:active{
+
+transform:
+
+translateY(-10px)
+
+scale(.98);
+
+transition:.15s;
+
+}
+
+/*=========================================================
+        CARD TITLE
+==========================================================*/
+
+.card h2{
+
+transition:.35s;
+
+}
+
+.card p{
+
+transition:.35s;
+
+}
+
+.card:hover h2{
+
+transform:scale(1.12);
+
+color:#1565c0;
+
+}
+
+.card:hover p{
+
+letter-spacing:.8px;
+
+}
+
+/*=========================================================
+        TOP BORDER GLOW
+==========================================================*/
+
+.card::before{
+
+transition:.35s;
+
+}
+
+.card:hover::before{
+
+height:10px;
+
+box-shadow:
+
+0 0 18px currentColor,
+
+0 0 35px currentColor;
+
+}
+/*=========================================================
+      COACH DATABASE PANEL
+==========================================================*/
+
+.coach-container{
+
+    width:94%;
+
+    margin:0 auto 40px;
+
+    padding:30px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(20px);
+
+    -webkit-backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    border-radius:25px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.28);
+
+}
+
+/*=========================================================
+      DATABASE TITLE
+==========================================================*/
+
+.coach-container h2{
+
+    color:#ffffff;
+
+    font-size:32px;
+
+    font-weight:700;
+
+    margin-bottom:25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.coach-container h2::before{
+
+    content:"🚆";
+
+    font-size:32px;
+
+}
+
+/*=========================================================
+      SEARCH BOX
+==========================================================*/
+
+#search{
+
+    width:100%;
+
+    height:60px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:50px;
+
+    padding:0 25px;
+
+    margin-bottom:28px;
+
+    font-size:16px;
+
+    background:#ffffff;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.18);
+
+    transition:.35s;
+
+}
+
+#search:focus{
+
+    transform:scale(1.01);
+
+    box-shadow:
+
+    0 0 0 4px rgba(33,150,243,.20),
+
+    0 15px 30px rgba(0,0,0,.18);
+
+}
+
+#search::placeholder{
+
+    color:#7d7d7d;
+
+}
+
+/*=========================================================
+      TABLE
+==========================================================*/
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    background:#ffffff;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.18);
+
+}
+
+/*=========================================================
+      TABLE HEADER
+==========================================================*/
+
+th{
+
+    background:linear-gradient(90deg,#18499c,#3475da);
+
+    color:#ffffff;
+
+    padding:18px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:10;
+
+}
+
+/*=========================================================
+      TABLE BODY
+==========================================================*/
+
+td{
+
+    padding:18px;
+
+    text-align:center;
+
+    border-bottom:1px solid #edf2fa;
+
+    transition:.3s;
+
+    font-size:15px;
+
+}
+
+table{
+    background:#2B2B2B;
+    color:white;
+}
+
+th{
+    background:linear-gradient(90deg,#C28A00,#FFD54F);
+    color:#222;
+}
+
+tbody tr:nth-child(odd){
+    background:#343434;
+}
+
+tbody tr:nth-child(even){
+    background:#404040;
+}
+
+tbody tr:hover{
+    background:#565656;
+}
+
+
+
+
+/*=========================================================
+      HEALTH BAR
+==========================================================*/
+
+.health{
+
+    width:130px;
+
+    height:12px;
+
+    margin:auto;
+
+    background:#d9d9d9;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.15);
+
+}
+
+.health span{
+
+    display:block;
+
+    height:100%;
+
+    border-radius:30px;
+
+    background:linear-gradient(90deg,#00c853,#00e676);
+
+    animation:loadHealth 2s ease;
+
+}
+
+@keyframes loadHealth{
+
+    from{
+
+        width:0;
+
+    }
+
+}
+
+/*=========================================================
+      STATUS BADGES
+==========================================================*/
+
+.status{
+
+    display:inline-block;
+
+    padding:8px 16px;
+
+    border-radius:30px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.green-text{
+
+    background:#e8f8ee;
+
+    color:#00a63f;
+
+}
+
+.yellow-text{
+
+    background:#fff5d6;
+
+    color:#d18d00;
+
+}
+
+.red-text{
+
+    background:#ffe5e5;
+
+    color:#d50000;
+
+}
+
+.orange-text{
+
+    background:#fff1e5;
+
+    color:#ef6c00;
+
+}
+/*=========================================================
+      ACTION BUTTONS
+==========================================================*/
+
+.view,
+.edit,
+.delete{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    min-width:78px;
+
+    padding:10px 18px;
+
+    margin:3px;
+
+    border-radius:10px;
+
+    color:#fff;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+/*=========================================================
+      VIEW BUTTON
+==========================================================*/
+
+.view{
+
+    background:linear-gradient(135deg,#2196f3,#1565c0);
+
+    box-shadow:0 8px 18px rgba(33,150,243,.25);
+
+}
+
+.view:hover{
+
+    transform:translateY(-4px);
+
+    background:linear-gradient(135deg,#42a5f5,#1976d2);
+
+    box-shadow:0 15px 25px rgba(33,150,243,.35);
+
+}
+
+/*=========================================================
+      EDIT BUTTON
+==========================================================*/
+
+.edit{
+
+    background:linear-gradient(135deg,#ff9800,#ef6c00);
+
+    box-shadow:0 8px 18px rgba(255,152,0,.25);
+
+}
+
+.edit:hover{
+
+    transform:translateY(-4px);
+
+    background:linear-gradient(135deg,#ffb300,#fb8c00);
+
+    box-shadow:0 15px 25px rgba(255,152,0,.35);
+
+}
+
+/*=========================================================
+      DELETE BUTTON
+==========================================================*/
+
+.delete{
+
+    background:linear-gradient(135deg,#f44336,#c62828);
+
+    box-shadow:0 8px 18px rgba(244,67,54,.25);
+
+}
+
+.delete:hover{
+
+    transform:translateY(-4px);
+
+    background:linear-gradient(135deg,#ef5350,#d32f2f);
+
+    box-shadow:0 15px 25px rgba(244,67,54,.35);
+
+}
+
+/*=========================================================
+      BUTTON RIPPLE EFFECT
+==========================================================*/
+
+.add-btn,
+.back-btn,
+.view,
+.edit,
+.delete{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.add-btn::after,
+.back-btn::after,
+.view::after,
+.edit::after,
+.delete::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    top:50%;
+
+    width:0;
+
+    height:0;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.35);
+
+    transform:translate(-50%,-50%);
+
+    transition:.6s;
+
+}
+
+.add-btn:active::after,
+.back-btn:active::after,
+.view:active::after,
+.edit:active::after,
+.delete:active::after{
+
+    width:320px;
+
+    height:320px;
+
+}
+
+/*=========================================================
+      TABLE ANIMATION
+==========================================================*/
+
+table{
+
+    animation:tableFade .8s ease;
+
+}
+
+@keyframes tableFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*=========================================================
+      CARD GLOW EFFECT
+==========================================================*/
+
+.card:hover{
+
+    border:1px solid rgba(33,150,243,.25);
+
+    box-shadow:
+
+        0 20px 45px rgba(0,0,0,.25),
+
+        0 0 18px rgba(33,150,243,.20);
+
+}
+
+/*=========================================================
+      DATABASE PANEL GLOW
+==========================================================*/
+
+.coach-container:hover{
+
+    box-shadow:
+
+        0 25px 60px rgba(0,0,0,.35),
+
+        0 0 20px rgba(33,150,243,.12);
+
+}
+
+/*=========================================================
+      TABLE ROW HOVER
+==========================================================*/
+
+tbody tr{
+
+    transition:
+
+        background .3s,
+
+        transform .3s,
+
+        box-shadow .3s;
+
+}
+
+tbody tr:hover{
+
+    box-shadow:0 8px 20px rgba(0,0,0,.10);
+
+}
+
+/*=========================================================
+      SELECTION
+==========================================================*/
+
+::selection{
+
+    background:#1565c0;
+
+    color:#ffffff;
+
+}
+/*=========================================================
+      RESPONSIVE DESIGN
+==========================================================*/
+
+@media screen and (max-width:1200px){
+
+.stats{
+
+grid-template-columns:repeat(3,1fr);
+
+}
+
+}
+
+@media screen and (max-width:992px){
+
+.stats{
+
+grid-template-columns:repeat(2,1fr);
+
+gap:20px;
+
+}
+
+.top-buttons{
+
+flex-direction:column;
+
+align-items:stretch;
+
+}
+
+.top-buttons a{
+
+width:100%;
+
+}
+
+.add-btn,
+.back-btn{
+
+width:100%;
+
+}
+
+.coach-container{
+
+padding:22px;
+
+}
+
+}
+
+@media screen and (max-width:768px){
+
+.header{
+
+padding:25px;
+
+}
+
+.header h1{
+
+font-size:34px;
+
+}
+
+.header p{
+
+font-size:15px;
+
+}
+
+.stats{
+
+grid-template-columns:1fr;
+
+}
+
+.card{
+
+padding:25px;
+
+}
+
+.card h2{
+
+font-size:42px;
+
+}
+
+table{
+
+min-width:950px;
+
+}
+
+th,
+td{
+
+padding:15px;
+
+font-size:14px;
+
+}
+
+.view,
+.edit,
+.delete{
+
+display:block;
+
+width:100%;
+
+margin:5px 0;
+
+}
+
+}
+
+@media screen and (max-width:576px){
+
+.header h1{
+
+font-size:28px;
+
+}
+
+.header p{
+
+font-size:13px;
+
+}
+
+.coach-container{
+
+padding:15px;
+
+}
+
+#search{
+
+height:52px;
+
+font-size:15px;
+
+}
+
+.card{
+
+padding:20px;
+
+}
+
+.card h2{
+
+font-size:36px;
+
+}
+
+}
+
+/*=========================================================
+      FADE UP ANIMATION
+==========================================================*/
+
+.fade-up{
+
+animation:fadeUp .8s ease forwards;
+
+}
+
+@keyframes fadeUp{
+
+0%{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/*=========================================================
+      ZOOM IN
+==========================================================*/
+
+.zoom{
+
+animation:zoomIn .5s ease;
+
+}
+
+@keyframes zoomIn{
+
+0%{
+
+opacity:0;
+
+transform:scale(.90);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+/*=========================================================
+      FLOATING EFFECT
+==========================================================*/
+
+.float{
+
+animation:floating 4s ease-in-out infinite;
+
+}
+
+@keyframes floating{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+/*=========================================================
+      PULSE EFFECT
+==========================================================*/
+
+.pulse{
+
+animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.04);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+/*=========================================================
+      GLASS HOVER
+==========================================================*/
+
+.card:hover{
+
+backdrop-filter:blur(8px);
+
+}
+
+/*=========================================================
+      FOOTER
+==========================================================*/
+
+.footer{
+
+margin-top:40px;
+
+padding:18px;
+
+text-align:center;
+
+font-size:14px;
+
+color:#ffffff;
+
+opacity:.85;
+
+}
+
+/*=========================================================
+      PREMIUM SHADOWS
+==========================================================*/
+
+.card{
+
+box-shadow:
+0 15px 35px rgba(0,0,0,.18),
+0 0 10px rgba(33,150,243,.08);
+
+}
+
+.coach-container{
+
+box-shadow:
+0 20px 45px rgba(0,0,0,.30),
+0 0 15px rgba(33,150,243,.10);
+
+}
+
+/*=========================================================
+      END OF COACH.CSS V3.0
+==========================================================*/
